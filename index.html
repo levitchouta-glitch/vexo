@@ -1,108 +1,483 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="VEXO – ausgewählte Secondhand-Fundstücke und gute Deals.">
-  <title>VEXO — Finds. Deals. Repeat.</title>
-  <style>
-    :root{--bg:#090909;--panel:#141414;--line:#292929;--muted:#a3a3a3;--white:#f5f5f5}
-    *{box-sizing:border-box} html{scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,Helvetica,sans-serif}
-    a{color:inherit;text-decoration:none}
-    .wrap{width:min(1120px,92%);margin:auto}
-    header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#090909eF;backdrop-filter:blur(12px);z-index:5}
-    nav{height:72px;display:flex;align-items:center;justify-content:space-between}
-    .logo{font-size:27px;font-weight:900;letter-spacing:5px}
-    .navlinks{display:flex;gap:26px;color:#ccc;font-size:13px}
-    .navlinks a:hover{color:white}
-    .hero{padding:94px 0 76px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 75% 15%,#292929 0,transparent 42%)}
-    .eyebrow{font-size:11px;letter-spacing:3px;color:#aaa;text-transform:uppercase}
-    h1{font-size:clamp(48px,9vw,100px);line-height:.92;letter-spacing:-5px;margin:22px 0;max-width:800px}
-    h1 span{color:#777}
-    .hero p{color:#bdbdbd;line-height:1.7;max-width:480px;font-size:16px}
-    .button{display:inline-block;background:#f5f5f5;color:#090909;padding:14px 22px;border-radius:3px;font-size:12px;font-weight:800;letter-spacing:1px;margin-top:18px}
-    .button:hover{background:#d8d8d8}
-    section{padding:66px 0}
-    .section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}
-    h2{font-size:32px;letter-spacing:-1px;margin:0}
-    .section-head p{color:var(--muted);font-size:13px;margin:0}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .card{background:var(--panel);border:1px solid var(--line);overflow:hidden}
-    .visual{height:205px;display:grid;place-items:center;background:linear-gradient(135deg,#242424,#101010);font-size:58px}
-    .visual small{font-size:10px;letter-spacing:3px;color:#777;display:block;text-align:center;margin-top:8px}
-    .cardbody{padding:17px}
-    .tag{font-size:10px;letter-spacing:2px;color:#999;text-transform:uppercase}
-    .card h3{margin:8px 0;font-size:17px}
-    .price{font-weight:800;font-size:15px}
-    .note{font-size:11px;color:#888;margin-top:10px;line-height:1.5}
-    .about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-    .aboutbox{background:#151515;border:1px solid var(--line);padding:30px}
-    .aboutbox p{color:#bbb;line-height:1.8}
-    .contact{background:#f2f2f2;color:#111;padding:45px}
-    .contact p{color:#555;line-height:1.7;max-width:600px}
-    .contact .button{background:#111;color:white}
-    footer{padding:25px 0;color:#777;font-size:11px;border-top:1px solid var(--line)}
-    .foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-    @media(max-width:700px){.navlinks{gap:12px;font-size:11px}.logo{font-size:22px}.hero{padding:70px 0 55px}h1{letter-spacing:-3px}.grid{grid-template-columns:1fr 1fr}.visual{height:155px}.about{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
-    @media(max-width:430px){.grid{grid-template-columns:1fr}.navlinks a:nth-child(2){display:none}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="VEXO – ausgewählte Finds, Streetwear, Sneaker und Tech.">
+<title>VEXO — Find Your Next</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23080808'/%3E%3Ctext x='50' y='68' font-size='55' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#080808;
+  --panel:#111;
+  --white:#f5f5f5;
+  --muted:#888;
+  --line:#292929;
+  --accent:#d8ff3e;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+}
+a {color:inherit;text-decoration:none}
+button {font:inherit;cursor:pointer}
+.topline {
+  background:var(--accent);
+  color:#080808;
+  text-align:center;
+  padding:9px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+header {
+  height:78px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  background:rgba(8,8,8,.94);
+  backdrop-filter:blur(15px);
+  z-index:20;
+}
+.logo {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:30px;
+  font-weight:700;
+  letter-spacing:-2px;
+}
+.logo span {color:var(--accent)}
+nav {display:flex;gap:32px}
+nav a {
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  color:#bbb;
+  transition:.2s;
+}
+nav a:hover {color:var(--accent)}
+.header-right {display:flex;align-items:center;gap:20px}
+.header-right a,.header-right button {
+  background:none;
+  color:white;
+  border:0;
+  font-size:12px;
+}
+.menu {display:none}
+.hero {
+  min-height:610px;
+  padding:100px 8%;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  background:
+  linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.2)),
+  url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1800&q=85') center/cover;
+}
+.hero-content {max-width:650px;position:relative;z-index:1}
+.eyebrow {
+  color:var(--accent);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:3px;
+  margin-bottom:22px;
+}
+.hero h1 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(55px,9vw,110px);
+  line-height:.9;
+  letter-spacing:-7px;
+  font-weight:700;
+}
+.hero h1 span {color:var(--accent)}
+.hero p {
+  color:#ccc;
+  margin-top:25px;
+  line-height:1.7;
+  max-width:390px;
+  font-size:14px;
+}
+.cta {
+  display:inline-flex;
+  align-items:center;
+  gap:20px;
+  margin-top:35px;
+  padding:17px 23px;
+  background:var(--accent);
+  color:#080808;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
+  transition:.2s;
+}
+.cta:hover {background:white;transform:translateY(-3px)}
+.hero-note {
+  position:absolute;
+  right:8%;
+  bottom:45px;
+  font-size:10px;
+  letter-spacing:3px;
+  color:#bbb;
+}
+.ticker {
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:17px 0;
+  overflow:hidden;
+  white-space:nowrap;
+  color:var(--accent);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:3px;
+}
+.ticker span {margin:0 35px}
+.section {padding:95px 8%}
+.section-top {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  margin-bottom:35px;
+}
+.kicker {
+  color:var(--accent);
+  font-size:10px;
+  letter-spacing:3px;
+  font-weight:800;
+  margin-bottom:12px;
+}
+h2 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(32px,5vw,55px);
+  letter-spacing:-2px;
+}
+.section-top p {color:var(--muted);font-size:12px}
+.filters {display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px}
+.filter {
+  background:transparent;
+  color:#aaa;
+  border:1px solid var(--line);
+  padding:10px 16px;
+  font-size:10px;
+  letter-spacing:1px;
+  font-weight:700;
+}
+.filter.active,.filter:hover {
+  background:var(--accent);
+  color:#080808;
+  border-color:var(--accent);
+}
+.products {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.product {min-width:0}
+.product-image {
+  position:relative;
+  aspect-ratio:4/4.7;
+  background:#171717;
+  overflow:hidden;
+}
+.product-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .5s;
+}
+.product:hover .product-image img {transform:scale(1.05)}
+.tag {
+  position:absolute;
+  top:13px;
+  left:13px;
+  background:var(--accent);
+  color:#080808;
+  padding:7px 10px;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.product-info {
+  padding:16px 2px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+}
+.product-info h3 {font-size:14px;font-weight:700}
+.product-info p {color:var(--muted);font-size:11px;margin-top:6px}
+.price {font-size:14px;font-weight:800;white-space:nowrap}
+.empty {
+  color:var(--muted);
+  padding:30px 0;
+  font-size:13px;
+  display:none;
+}
+.about {
+  background:#111;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:center;
+}
+.about-image {
+  min-height:380px;
+  background:url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=85') center/cover;
+}
+.about-text p {
+  color:#aaa;
+  line-height:1.9;
+  font-size:14px;
+  margin-top:22px;
+  max-width:450px;
+}
+.values {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.value {padding:30px 20px;border-right:1px solid var(--line)}
+.value:last-child {border:0}
+.value strong {font-family:'Space Grotesk';font-size:28px}
+.value p {font-size:11px;color:var(--muted);margin-top:8px}
+.contact {text-align:center}
+.contact p {color:var(--muted);font-size:13px;margin-top:15px}
+.contact .cta {margin-top:28px}
+footer {
+  padding:35px 8%;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1px;
+}
+footer strong {color:white;font-size:20px;letter-spacing:-1px}
+footer a:hover {color:var(--accent)}
+@media(max-width:750px) {
+  header {padding:0 5%;height:68px}
+  nav {
+    display:none;
+    position:absolute;
+    top:68px;
+    left:0;
+    right:0;
+    background:#101010;
+    padding:25px;
+    flex-direction:column;
+    gap:22px;
+    border-bottom:1px solid var(--line);
+  }
+  nav.open {display:flex}
+  .menu {display:block}
+  .hero {min-height:570px;padding:75px 7%}
+  .hero h1 {letter-spacing:-4px}
+  .hero-note {display:none}
+  .section {padding:70px 6%}
+  .products {grid-template-columns:repeat(2,1fr);gap:12px}
+  .about {grid-template-columns:1fr;gap:30px}
+  .about-image {min-height:280px}
+  .values {grid-template-columns:1fr}
+  .value {border-right:0;border-bottom:1px solid var(--line)}
+  footer {flex-wrap:wrap;padding:30px 6%}
+}
+@media(max-width:420px) {
+  .products {grid-template-columns:1fr 1fr}
+  .product-info {flex-direction:column}
+  .hero h1 {font-size:58px}
+}
+</style>
 </head>
 <body>
+
+<div class="topline">VEXO — FINDS WORTH FINDING</div>
+
 <header>
-  <div class="wrap">
-    <nav>
-      <a class="logo" href="#">VEXO</a>
-      <div class="navlinks"><a href="#drops">FINDS</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></div>
-    </nav>
+  <a class="logo" href="#">VEXO<span>.</span></a>
+  <nav id="nav">
+    <a href="#finds">FINDS</a>
+    <a href="#about">ABOUT</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+  <div class="header-right">
+    <a href="#finds">SHOP ↗</a>
+    <button class="menu" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="Menü öffnen">☰</button>
   </div>
 </header>
 
 <main>
-  <section class="hero">
-    <div class="wrap">
-      <div class="eyebrow">Curated secondhand · Since 2026</div>
-      <h1>GOOD FINDS.<br><span>BETTER DEALS.</span></h1>
-      <p>Willkommen bei VEXO. Entdecke ausgewählte Fundstücke aus verschiedenen Kategorien – von Sport und Streetwear bis zu Games und Collectibles.</p>
-      <a class="button" href="#drops">PRODUKTE ENTDECKEN&nbsp; ↓</a>
-    </div>
-  </section>
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">WELCOME TO THE VEXO WORLD</div>
+    <h1>FIND YOUR<br><span>NEXT.</span></h1>
+    <p>Besondere Pieces. Gute Deals. Ausgewählte Finds. Entdecke Produkte, die mehr können als nur gut aussehen.</p>
+    <a class="cta" href="#finds">EXPLORE THE FINDS <span>↗</span></a>
+  </div>
+  <div class="hero-note">LESS ORDINARY. MORE VEXO.</div>
+</section>
 
-  <section id="drops">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Latest finds</h2>
-        <p>Beispielprodukte · noch nicht zum Kauf verfügbar</p>
+<div class="ticker">
+  <span>GOOD FINDS</span> ✳ <span>BETTER DEALS</span> ✳
+  <span>VEXO SELECTED</span> ✳ <span>FIND YOUR NEXT</span> ✳
+  <span>GOOD FINDS</span> ✳ <span>BETTER DEALS</span>
+</div>
+
+<section class="section" id="finds">
+  <div class="section-top">
+    <div>
+      <div class="kicker">THE COLLECTION / 001</div>
+      <h2>Latest Finds.</h2>
+    </div>
+    <p>SELECTED BY VEXO</p>
+  </div>
+
+  <div class="filters">
+    <button class="filter active" data-filter="all">ALL</button>
+    <button class="filter" data-filter="sneaker">SNEAKERS</button>
+    <button class="filter" data-filter="streetwear">STREETWEAR</button>
+    <button class="filter" data-filter="football">FOOTBALL</button>
+    <button class="filter" data-filter="tech">TECH</button>
+    <button class="filter" data-filter="gaming">GAMING</button>
+  </div>
+
+  <div class="products" id="products">
+    <article class="product" data-category="sneaker">
+      <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85" alt="Roter Sneaker">
+        <span class="tag">SNEAKERS</span>
       </div>
-      <div class="grid">
-        <article class="card"><div class="visual">⚽</div><div class="cardbody"><div class="tag">Sport</div><h3>Football Shirt</h3><div class="price">Preis auf Anfrage</div><div class="note">Beispielartikel – Zustand und Größe werden beim echten Angebot ergänzt.</div></div></article>
-        <article class="card"><div class="visual">👟</div><div class="cardbody"><div class="tag">Sneaker</div><h3>Everyday Sneakers</h3><div class="price">Preis auf Anfrage</div><div class="note">Beispielartikel – Marke, Größe und Zustand werden vor Verkauf geprüft.</div></div></article>
-        <article class="card"><div class="visual">🎮</div><div class="cardbody"><div class="tag">Gaming</div><h3>Console Game</h3><div class="price">Preis auf Anfrage</div><div class="note">Beispielartikel – Plattform und Lieferumfang werden ergänzt.</div></div></article>
-        <article class="card"><div class="visual">🧱</div><div class="cardbody"><div class="tag">Collectibles</div><h3>Building Set</h3><div class="price">Preis auf Anfrage</div><div class="note">Beispielartikel – Vollständigkeit wird vor einem Angebot geprüft.</div></div></article>
-        <article class="card"><div class="visual">🎧</div><div class="cardbody"><div class="tag">Tech</div><h3>Audio Gear</h3><div class="price">Preis auf Anfrage</div><div class="note">Beispielartikel – Funktion und Zubehör werden geprüft.</div></div></article>
-        <article class="card"><div class="visual">🧢</div><div class="cardbody"><div class="tag">Streetwear</div><h3>Daily Essentials</h3><div class="price">Preis auf Anfrage</div><div class="note">Beispielartikel – Größe, Zustand und Echtheit werden angegeben.</div></div></article>
+      <div class="product-info">
+        <div><h3>Sneaker Find</h3><p>Beispielprodukt</p></div>
+        <div class="price">— €</div>
       </div>
-    </div>
-  </section>
+    </article>
 
-  <section id="about">
-    <div class="wrap about">
-      <div><div class="eyebrow">The VEXO idea</div><h2 style="margin-top:14px">Less scrolling.<br>More good finds.</h2></div>
-      <div class="aboutbox"><p>VEXO ist ein kleines Projekt rund um interessante Secondhand-Produkte und faire Deals. Jedes echte Angebot sollte klare Fotos, eine ehrliche Zustandsbeschreibung und einen transparenten Preis enthalten.</p><p style="font-size:12px;color:#888">Hinweis: Diese Website ist aktuell ein unverbindlicher Produktkatalog und kein Checkout-Shop.</p></div>
-    </div>
-  </section>
+    <article class="product" data-category="streetwear">
+      <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=700&q=85" alt="Streetwear Kleidung">
+        <span class="tag">STREETWEAR</span>
+      </div>
+      <div class="product-info">
+        <div><h3>Streetwear Piece</h3><p>Beispielprodukt</p></div>
+        <div class="price">— €</div>
+      </div>
+    </article>
 
-  <section id="contact" style="padding-top:0">
-    <div class="wrap contact">
-      <div class="eyebrow" style="color:#666">Get in touch</div>
-      <h2 style="margin-top:12px">Interested in a find?</h2>
-      <p>Wenn später echte Angebote online sind, kannst du hier eine sichere Kontaktmöglichkeit ergänzen. Veröffentliche keine private Adresse, Telefonnummer oder persönlichen Daten.</p>
-      <a class="button" href="mailto:hello@example.com?subject=VEXO%20Anfrage">KONTAKT-BUTTON (BEISPIEL)</a>
-      <p style="font-size:11px;margin-bottom:0">Wichtig: hello@example.com ist nur ein Platzhalter und muss vor Veröffentlichung ersetzt oder entfernt werden.</p>
-    </div>
-  </section>
+    <article class="product" data-category="football">
+      <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=700&q=85" alt="Fußball">
+        <span class="tag">FOOTBALL</span>
+      </div>
+      <div class="product-info">
+        <div><h3>Football Find</h3><p>Beispielprodukt</p></div>
+        <div class="price">— €</div>
+      </div>
+    </article>
+
+    <article class="product" data-category="tech">
+      <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85" alt="Kopfhörer">
+        <span class="tag">TECH</span>
+      </div>
+      <div class="product-info">
+        <div><h3>Tech Find</h3><p>Beispielprodukt</p></div>
+        <div class="price">— €</div>
+      </div>
+    </article>
+
+    <article class="product" data-category="gaming">
+      <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=700&q=85" alt="Gaming Setup">
+        <span class="tag">GAMING</span>
+      </div>
+      <div class="product-info">
+        <div><h3>Gaming Find</h3><p>Beispielprodukt</p></div>
+        <div class="price">— €</div>
+      </div>
+    </article>
+
+    <article class="product" data-category="sneaker">
+      <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=85" alt="Sneaker">
+        <span class="tag">SNEAKERS</span>
+      </div>
+      <div class="product-info">
+        <div><h3>Classic Sneaker</h3><p>Beispielprodukt</p></div>
+        <div class="price">— €</div>
+      </div>
+    </article>
+  </div>
+  <p class="empty" id="empty">Keine Produkte in dieser Kategorie.</p>
+</section>
+
+<section class="section about" id="about">
+  <div class="about-image"></div>
+  <div class="about-text">
+    <div class="kicker">WHO WE ARE</div>
+    <h2>Not just stuff.<br>It's a find.</h2>
+    <p>VEXO steht für ausgewählte Produkte, besondere Fundstücke und starke Deals. Von Streetwear bis Technik – hier zählt nicht nur der Preis, sondern auch der Fund dahinter.</p>
+    <p>Wir bauen eine Collection auf, die sich ständig weiterentwickelt. Stay tuned.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="values">
+    <div class="value"><strong>01.</strong><p>SELECTED FINDS</p></div>
+    <div class="value"><strong>02.</strong><p>SMART DEALS</p></div>
+    <div class="value"><strong>03.</strong><p>VEXO STYLE</p></div>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="kicker">GET IN TOUCH</div>
+  <h2>Stay in the loop.</h2>
+  <p>Fragen zu einem Produkt? Schreib uns über den Kontaktweg, den wir hier bald ergänzen.</p>
+  <a class="cta" href="#finds">BACK TO FINDS ↗</a>
+</section>
 </main>
 
-<footer><div class="wrap foot"><span>© 2026 VEXO</span><span>FINDS. DEALS. REPEAT.</span></div></footer>
+<footer>
+  <strong>VEXO<span style="color:var(--accent)">.</span></strong>
+  <span>FINDS. DEALS. REPEAT.</span>
+  <span>© 2026 VEXO</span>
+  <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">BACK TO TOP ↑</a>
+</footer>
+
+<script>
+const filters = document.querySelectorAll('.filter');
+const products = document.querySelectorAll('.product');
+const empty = document.getElementById('empty');
+
+filters.forEach(button => {
+  button.addEventListener('click', () => {
+    filters.forEach(item => item.classList.remove('active'));
+    button.classList.add('active');
+
+    const category = button.dataset.filter;
+    let visible = 0;
+
+    products.forEach(product => {
+      const show = category === 'all' || product.dataset.category === category;
+      product.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+
+    empty.style.display = visible ? 'none' : 'block';
+  });
+});
+</script>
+
 </body>
 </html>
